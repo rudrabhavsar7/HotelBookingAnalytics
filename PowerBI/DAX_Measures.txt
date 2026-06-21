@@ -1,0 +1,41 @@
+// ==========================================
+// CORE KPIs
+// ==========================================
+Total Bookings = COUNTROWS(HotelBookings)
+
+Total Revenue = SUMX(FILTER(HotelBookings, HotelBookings[is_canceled] = 0), HotelBookings[adr] * HotelBookings[total_stay])
+
+Total Cancellations = SUM(HotelBookings[is_canceled])
+
+Cancellation Rate = DIVIDE([Total Cancellations], [Total Bookings], 0)
+
+Average ADR = AVERAGE(HotelBookings[adr])
+
+Average Stay Length = AVERAGE(HotelBookings[total_stay])
+
+Average Lead Time = AVERAGE(HotelBookings[lead_time])
+
+Total Guests = SUM(HotelBookings[total_guests])
+
+// ==========================================
+// TIME INTELLIGENCE
+// ==========================================
+// Note: Requires marking 'ArrivalDate' as Date Table or using a separate DimDate table.
+Revenue YTD = TOTALYTD([Total Revenue], HotelBookings[ArrivalDate])
+Revenue MTD = TOTALMTD([Total Revenue], HotelBookings[ArrivalDate])
+Cancellations YTD = TOTALYTD([Total Cancellations], HotelBookings[ArrivalDate])
+
+// ==========================================
+// SEGMENTATION MEASURES
+// ==========================================
+City Hotel Bookings = CALCULATE([Total Bookings], HotelBookings[hotel] = "City Hotel")
+
+Resort Hotel Bookings = CALCULATE([Total Bookings], HotelBookings[hotel] = "Resort Hotel")
+
+Family Bookings = CALCULATE([Total Bookings], HotelBookings[family_booking] = 1)
+
+Weekend Stay Bookings = CALCULATE([Total Bookings], HotelBookings[weekend_ratio] > 0)
+
+Repeated Guest Bookings = CALCULATE([Total Bookings], HotelBookings[is_repeated_guest] = 1)
+
+Average Revenue Per Guest = DIVIDE([Total Revenue], [Total Guests], 0)

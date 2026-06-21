@@ -1,0 +1,25 @@
+{
+  "name": "Hotel Analytics Premium Theme",
+  "dataColors": ["#2563EB", "#F59E0B", "#10B981", "#EF4444", "#8B5CF6", "#6366F1", "#EC4899", "#14B8A6"],
+  "background": "#F8FAFC",
+  "foreground": "#0F172A",
+  "tableAccent": "#2563EB",
+  "textClasses": {
+    "label": {
+      "color": "#64748B",
+      "fontFace": "Segoe UI, wf_segoe-ui_normal, helvetica, arial, sans-serif"
+    },
+    "callout": {
+      "color": "#2563EB",
+      "fontFace": "Segoe UI, wf_segoe-ui_normal, helvetica, arial, sans-serif"
+    },
+    "title": {
+      "color": "#0F172A",
+      "fontFace": "Segoe UI, wf_segoe-ui_normal, helvetica, arial, sans-serif"
+    },
+    "header": {
+      "color": "#0F172A",
+      "fontFace": "Segoe UI, wf_segoe-ui_normal, helvetica, arial, sans-serif"
+    }
+  }
+}
